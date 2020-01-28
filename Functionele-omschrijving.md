@@ -72,3 +72,15 @@ Velden (standaardwaarde geldt alleen bij nieuwe items):
 * Scenarionaam aan scenariobrowser linken op basis van naam. Hiervoor kan de open data API van de scenariobrowser gebruikt worden om eerst te matchen op scenarionaam en in tweede instantie op schakelingnaam.
 * Kunnen toevoegen van bijlagen aan items.
 * Bijhouden van volledige wijzigingsgeschiedenis van een item.
+
+# KCE printweergave
+Vanuit het hoofdscherm is de optie "KCE printweergave" beschikbaar. Met dit onderdeel kan een overzicht worden gegenereerd dat gebruikt wordt voor evaluatie-overleggen. Standaard wordt twee weken terug en twee weken vooruit gekeken, maar begin- en einddatums voor terugkijken en voor vooruitkijken zijn instelbaar. De uitvoer is printvriendelijk en bevat de volgende onderdelen:
+* Lijst incidenten afgelopen periode, met de volgende kolommen
+** datum
+** tijd
+** wegnummer - locatie
+** scenario: naam van scenario of "maatwerk" wanneer een vinkje is gezet
+** evaluatie: "ja" wanneer een vinkje is gezet, anders leeg
+* Details incidenten: per incident waarvoor "maatwerk" of "evaluatie" is aangevinkt in de afgelopen periode, een uitdraai van de detailweergave van deze incidenten.
+** De weergave is hetzelfde als de weergave van de detailpagina van een incident in leesmodus
+* De
