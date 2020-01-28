@@ -49,6 +49,7 @@ Velden (standaardwaarde geldt alleen bij nieuwe items):
 * Wanneer een numerieke waarde wordt ingevuld als scenarionaam, wordt een scenario-id uit de scenariobrowser verondersteld en wordt het nummer in de leesmodus als link naar het scenario met dat id in de scenariobrowser weergegeven.
 * Knop _opslaan en ga verder_ slaat het huidige item op en maakt een nieuw item in bewerkmodus met de informatie van het vorige aangemaakte item alvast ingevuld.
 * In de bewerkmodus wordt een verklaring van de scenariostatus weergegeven.
+* Er wordt gelogd en weergegeven welke gebruiker een item heeft aangemaakt en (als dit afwijkt) welke gebruiker het item voor het laatst gewijzigd heeft.
 
 ## Verklaring scenario status:
 ### Fase 1
@@ -70,3 +71,4 @@ Velden (standaardwaarde geldt alleen bij nieuwe items):
 ## Wensen
 * Scenarionaam aan scenariobrowser linken op basis van naam. Hiervoor kan de open data API van de scenariobrowser gebruikt worden om eerst te matchen op scenarionaam en in tweede instantie op schakelingnaam.
 * Kunnen toevoegen van bijlagen aan items.
+* Bijhouden van volledige wijzigingsgeschiedenis van een item.
