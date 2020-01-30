@@ -82,5 +82,10 @@ Vanuit het hoofdscherm is de optie "KCE printweergave" beschikbaar. Met dit onde
 ** scenario: naam van scenario of "maatwerk" wanneer een vinkje is gezet
 ** evaluatie: "ja" wanneer een vinkje is gezet, anders leeg
 * Details incidenten: per incident waarvoor "maatwerk" of "evaluatie" is aangevinkt in de afgelopen periode, een uitdraai van de detailweergave van deze incidenten.
-** De weergave is hetzelfde als de weergave van de detailpagina van een incident in leesmodus
-* De
+** De weergave is hetzelfde als de weergave van de detailpagina van een incident in leesmodus.
+* Lijst werkzaamheden/evenementen afgelopen periode.
+** Inhoud lijst is op basis van geselecteerde periode, waarbij getoond worden de werkzaamheden/evenementen met een einddatum in de terugkijkperiode.
+** De weergave is hetzelfde als op de hoofdpagina.
+* Lijst werkzaamheden/evenementen aankomende periode.
+** Inhoud lijst is op basis van geselecteerde periode, waarbij getoond worden de werkzaamheden/evenementen die in looptijd op enige manier overlappen met de vooruitkijkperiode.
+** De weergave is hetzelfde als op de hoofdpagina.
