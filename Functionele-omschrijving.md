@@ -1,12 +1,11 @@
 # Algemeen
-
 Ovmlog is een systeem voor het loggen van incidenten, werkzaamheden en incidenten in een verkeerscentrale. Het is oorspronkelijke ontwikkeld door Gemeente Den Haag voor gebruik in de eigen verkeerscentrale. Het systeem is ontworpen om gezamenlijk gebruikt te worden door wegverkeersleiders en operationeel verkeerskundigen als een gedeelde kennisbank.
 
 # Hoofdscherm
 Het hoofdscherm biedt een overzicht van alle actuele incidenten, actuele wegwerkzaamheden en evenementen, en geplande wegwerkzaamheden en evenementen. Hierdoor is in één oogopslag duidelijk wat er op dit moment gaande is en wat er binnenkort aan staat te komen. De lijsten met wegwerkzaamheden en evenementen fungeren gelijktijdig als tracker voor de scenarioworkflow. Vanuit de hoofdpagina is door te klikken naar de historie van de verschillende onderdelen.
 
 ## Actuele incidenten
-Incidenten zijn actueel zolang ze niet zijn gesloten. Gesloten incidenten worden niet op de hoofdpagina weergegeven. Van openstaande incidenten is direct de locatie en de vastgelegde informatie zichtbaar. Door op een incident te klikken wordt de incident-bewerk weergave geopend waarbij nieuwe informatie aan het incident kan worden toegevoegd of bestaande informatie gewijzigd.
+Incidenten zijn actueel zolang ze niet zijn gesloten. Gesloten incidenten worden niet op de hoofdpagina weergegeven. Van openstaande incidenten is direct de datum, locatie en de vastgelegde informatie met bijbehorende tijdstippen zichtbaar. Door op een incident te klikken wordt de incident-bewerk weergave geopend waarbij nieuwe informatie aan het incident kan worden toegevoegd of bestaande informatie gewijzigd. Op de hoofdpagina is een link om een nieuw incident aan te maken.
 
 ## Actuele werkzaamheden en evenementen
 Dit zijn werkzaamheden en evenementen waarvan de startdatum in het verleden ligt en de einddatum in de toekomst.
@@ -29,6 +28,40 @@ Dit zijn werkzaamheden en evenementen waarvan de startdatum in de toekomst ligt.
 Voor de weergegeven kolommen geldt hetzelfde als bij actuele werkzaamheden en evenementen. Er is nog een derde afwijkende rijkleur:
 * met een lichtgrijze achtergrond als de begindatum en -tijd binnen twee weken vanaf nu ligt
 * de lichtrode achtergrond voor incomplete scenarioworkflow geldt alleen voor begindatums en -tijden binnen twee weken vanaf nu.
+
+Op de hoofdpagina is een link om een nieuw wegwerkzaamheid/evenement toe te voegen.
+
+# Detailpagina incidenten
+De detailpagina is in lees- en bewerkmodus vrijwel gelijk. Bij doorklikken vanuit een openstaand incident wordt standaard de bewerkmodus geopend. Een gesloten incident opent in leesmodus. In leesmodus bestaat een link om de bewerkmodus te openen.
+
+Algemene velden (standaardwaarde geldt alleen bij nieuwe items):
+* Datum (standaard: huidige datum)
+* Wegnummer
+* Scenario
+* Locatie
+* Checkbox maatwerk
+* Checkbox evaluatie
+* Checkbox regelaanpak
+
+Vervolgens zijn er een set velden die zich steeds herhalen, om meerdere tijdstippen en meerdere acties die bij een incident horen vast te leggen:
+* Tijd (standaard: huidige tijd)
+* Beschrijving; multiline tekstvak
+* Gesproken met
+
+Bij een nieuw incident is één set herhaalvelden aanwezig. Er is een knop om steeds een extra set velden toe te voegen. Bij het openen van een openstaand incident wordt automatisch één nieuwe set herhaalvelden toegevoegd.
+
+Er is verder een checkbox om het incident te sluiten. Het tijdstip van sluiten wordt hierbij geregistreerd. Er bestaat de mogelijkheid om een gesloten incident te heropenen. Een gesloten incident kan worden bewerkt zonder het te hoeven heropenen.
+
+Verborgen features:
+* Wegnummer, scenario en gesproken met beschikken over autocomplete suggesties die gevoed worden vanuit de database.
+* Bij het aanklikken van de checkbox maatwerk, vervalt de mogelijkheid tot het invullen van een scenarionaam en wordt de niet-bewerkbare tekst "maatwerk" weergegeven in het scenarioveld.
+* Datum en tijd zijn volledig vrij aanpasbaar. Vooral voor de tijdvelden is dit belangrijk, omdat loggen moet wachten tot na de inzet van verkeersmanagementmaatregelen.
+
+## Wensen
+* Kunnen bijvoegen van bijlagen aan incidenten
+* Kunnen invoegen van inline afbeeldingen in de beschrijving-velden. Er moet geplakt kunnen worden vanaf het klembord en geselecteerd vanuit een bestand.
+* Support voor incidenten die over de daggrens heen gaan. Nu wordt geen datum geregistreerd bij iedere beschrijving, waardoor in voorkomende gevallen niet juist gesorteerd kan worden. Sorteren op volgorde van invoeren is onjuist, omdat altijd een tussenliggend tijdstip ingevoegd moet kunnen worden.
+* Het veld Gesproken met moet eigenlijk "informatiebron" heten.
 
 # Detailpagina werkzaamheden en evenementen
 De detailpagina is in lees- en bewerkmodus vrijwel gelijk. Standaard wordt na het doorklikken op een item eerst de leesmodus getoond. Hier bestaat een link om de bewerkmodus te openen en een link om het item te dupliceren.
@@ -89,3 +122,7 @@ Vanuit het hoofdscherm is de optie "KCE printweergave" beschikbaar. Met dit onde
 * Lijst werkzaamheden/evenementen aankomende periode.
     * Inhoud lijst is op basis van geselecteerde periode, waarbij getoond worden de werkzaamheden/evenementen die in looptijd op enige manier overlappen met de vooruitkijkperiode.
     * De weergave is hetzelfde als op de hoofdpagina.
+
+# Wensen voor doorontwikkeling
+Grootste behoefte voor doorontwikkeling is zogenaamde "monitoringsverzoeken". Dit zijn verzoeken van collega's aan wegverkeersleiders om specifieke situaties in de gaten te houden voor een bepaalde periode. Hiervoor bestaan de volgende ideeën over hoe het ongeveer zou moeten werken. Een monitoringsverzoek kan worden aangemaakt waarbij een begin- en eindtijdstip wordt opgegeven. Alleen binnen deze periode is het verzoek zichtbaar op de hoofdpagina. Op de hoofdpagina wordt om clutter te voorkomen alleen de titel van het verzoek weergegeven. Door hier op te klikken wordt de detailpagina van het monitoringsverzoek geopend. Hierop is een specifieke omschrijving van het monitoringsverzoek zichtbaar. Verder werkt het zoals de herhaalvelden van een incident. Bij het openen van een openstaand monitoringsverzoek wordt een nieuwe set velden gegeven met datumtijd (standaard ingevuld) een vrij in te vullen tekstvak (met mogelijkheid tot inline afbeeldingen en bijlagen) en een veld informatiebron.
+Om het helemaal fancy te maken moet een monitoringsverzoek door instelbare e-mailontvangers gemonitord kunnen worden, d.w.z. een email kunnen ontvangen zodra een nieuwe entry aan een monitoringsverzoek is toegevoegd, een daily digest er van kunnen ontvangen en/of een volledig afschrift kunnen ontvangen zodra het monitoringsverzoek afloop.
