@@ -76,16 +76,16 @@ Velden (standaardwaarde geldt alleen bij nieuwe items):
 # KCE printweergave
 Vanuit het hoofdscherm is de optie "KCE printweergave" beschikbaar. Met dit onderdeel kan een overzicht worden gegenereerd dat gebruikt wordt voor evaluatie-overleggen. Standaard wordt twee weken terug en twee weken vooruit gekeken, maar begin- en einddatums voor terugkijken en voor vooruitkijken zijn instelbaar. De uitvoer is printvriendelijk en bevat de volgende onderdelen:
 * Lijst incidenten afgelopen periode, met de volgende kolommen
-** datum
-** tijd
-** wegnummer - locatie
-** scenario: naam van scenario of "maatwerk" wanneer een vinkje is gezet
-** evaluatie: "ja" wanneer een vinkje is gezet, anders leeg
+    * datum
+    * tijd
+    * wegnummer - locatie
+    * scenario: naam van scenario of "maatwerk" wanneer een vinkje is gezet
+    * evaluatie: "ja" wanneer een vinkje is gezet, anders leeg
 * Details incidenten: per incident waarvoor "maatwerk" of "evaluatie" is aangevinkt in de afgelopen periode, een uitdraai van de detailweergave van deze incidenten.
-** De weergave is hetzelfde als de weergave van de detailpagina van een incident in leesmodus.
+    * De weergave is hetzelfde als de weergave van de detailpagina van een incident in leesmodus.
 * Lijst werkzaamheden/evenementen afgelopen periode.
-** Inhoud lijst is op basis van geselecteerde periode, waarbij getoond worden de werkzaamheden/evenementen met een einddatum in de terugkijkperiode.
-** De weergave is hetzelfde als op de hoofdpagina.
+    * Inhoud lijst is op basis van geselecteerde periode, waarbij getoond worden de werkzaamheden/evenementen met een einddatum in de terugkijkperiode.
+    * De weergave is hetzelfde als op de hoofdpagina.
 * Lijst werkzaamheden/evenementen aankomende periode.
-** Inhoud lijst is op basis van geselecteerde periode, waarbij getoond worden de werkzaamheden/evenementen die in looptijd op enige manier overlappen met de vooruitkijkperiode.
-** De weergave is hetzelfde als op de hoofdpagina.
+    * Inhoud lijst is op basis van geselecteerde periode, waarbij getoond worden de werkzaamheden/evenementen die in looptijd op enige manier overlappen met de vooruitkijkperiode.
+    * De weergave is hetzelfde als op de hoofdpagina.
