@@ -1,8 +1,14 @@
 # Algemeen
-Ovmlog is een systeem voor het loggen van incidenten, werkzaamheden en incidenten in een verkeerscentrale. Het is oorspronkelijke ontwikkeld door Gemeente Den Haag voor gebruik in de eigen verkeerscentrale. Het systeem is ontworpen om gezamenlijk gebruikt te worden door wegverkeersleiders en operationeel verkeerskundigen als een gedeelde kennisbank.
+Ovmlog is een systeem voor het loggen van incidenten, werkzaamheden en incidenten in een verkeerscentrale. Het is oorspronkelijke ontwikkeld door Gemeente Den Haag voor gebruik in de eigen verkeerscentrale. Het systeem is ontworpen om gezamenlijk gebruikt te worden door wegverkeersleiders en operationeel verkeerskundigen als een gedeeld informatiesysteem.
 
 # Hoofdscherm
 Het hoofdscherm biedt een overzicht van alle actuele incidenten, actuele wegwerkzaamheden en evenementen, en geplande wegwerkzaamheden en evenementen. Hierdoor is in één oogopslag duidelijk wat er op dit moment gaande is en wat er binnenkort aan staat te komen. De lijsten met wegwerkzaamheden en evenementen fungeren gelijktijdig als tracker voor de scenarioworkflow. Vanuit de hoofdpagina is door te klikken naar de historie van de verschillende onderdelen.
+
+## OVK van Dienst en Piket
+Bovenaan het hoofdscherm staan twee vrij in te vullen velden: OVK van Dienst en Piket. Hierin kan de wegverkeersleider aangeven wie (naam) vandaag beschikbaar zijn als OVK van Dienst en wie beschikbaar is voor Piket. De velden worden bij wisseling van de dag automatisch leeg gemaakt.
+
+## Daglogging
+De daglogging is bedoeld voor het vastleggen van bijzonderheden gedurende de dag die niet gerelateerd zijn aan een incident (hiervoor wordt de incident logging gebruikt, zie de volgende alinea). De daglogging wordt gevuld door het invoeren van een vrije tekstregel. Bij iedere logregel wordt automatisch het huidige tijdstip gelogd. Dit tijdstip is voor het opslaan van de logregel handmatig te wijzigen. Bij iedere logregel wordt de naam van de gebruiker vastgelegd die de logregel heeft opgeslagen. Op het hoofdscherm worden standaard de vijf meest recente logregels getoond, aangevuld met logregels die door de gebruiker zijn vastgezet. Voordat een logregel wordt opgeslagen, kan worden aangegeven dat deze meteen moet worden vastgezet. 
 
 ## Actuele incidenten
 Incidenten zijn actueel zolang ze niet zijn gesloten. Gesloten incidenten worden niet op de hoofdpagina weergegeven. Van openstaande incidenten is direct de datum, locatie en de vastgelegde informatie met bijbehorende tijdstippen zichtbaar. Door op een incident te klikken wordt de incident-bewerk weergave geopend waarbij nieuwe informatie aan het incident kan worden toegevoegd of bestaande informatie gewijzigd. Op de hoofdpagina is een link om een nieuw incident aan te maken.
@@ -15,6 +21,7 @@ Er zijn de volgende kolommen:
 * startdatum en -tijd
 * einddatum en -tijd
 * locatie werkzaamheden of naam project/evenement (locatie wordt weergegeven als geen naam is opgegeven); door hier op te klikken wordt de detailpagina van het item weergegeven.
+* toegewezen aan; geeft bij wie dit item in behandeling is.
 * reserve; als het een reserve-periode betreft wordt "ja" weergegeven, anders blijft het veld leeg.
 * scenario; status van de scenarioworkflow
 
@@ -63,6 +70,9 @@ Verborgen features:
 * Support voor incidenten die over de daggrens heen gaan. Nu wordt geen datum geregistreerd bij iedere beschrijving, waardoor in voorkomende gevallen niet juist gesorteerd kan worden. Sorteren op volgorde van invoeren is onjuist, omdat altijd een tussenliggend tijdstip ingevoegd moet kunnen worden.
 * Het veld Gesproken met moet eigenlijk "informatiebron" heten.
 
+# Historie daglogging
+Van de daglogging is een historisch overzicht opvraagbaar. Hierbij worden per dag de logregels van die dag getoond. De inhoud van logregels kan door alle gebruikers worden gewijzigd. Het tijdstip en de gebruiker die de logregel heeft aangemaakt kunnen niet worden gewijzigd. Tevens kunnen logregels worden vastgemaakt en/of worden gemarkeerd voor evaluatie. Logregels die worden vastgemaakt worden altijd op de hoofdpagina getoond. Vastgezette logregels kunnen vanaf de hoofdpagina worden losgemaakt. Logregels die gemarkeerd worden voor evaluatie, worden automatisch opgenomen in de KCE printweergave.
+
 # Detailpagina werkzaamheden en evenementen
 De detailpagina is in lees- en bewerkmodus vrijwel gelijk. Standaard wordt na het doorklikken op een item eerst de leesmodus getoond. Hier bestaat een link om de bewerkmodus te openen en een link om het item te dupliceren.
 
@@ -77,12 +87,14 @@ Velden (standaardwaarde geldt alleen bij nieuwe items):
 * Scenario status: dropdown. Standaard ntb.
 * Scenario naam
 * Beschrijving (tekstvak)
+* Toegewezen aan: dropdown met alle gebruikers, standaard is de eigen gebruikersnaam geselecteerd.
 
 ## Speciale features
 * Wanneer een numerieke waarde wordt ingevuld als scenarionaam, wordt een scenario-id uit de scenariobrowser verondersteld en wordt het nummer in de leesmodus als link naar het scenario met dat id in de scenariobrowser weergegeven.
 * Knop _opslaan en ga verder_ slaat het huidige item op en maakt een nieuw item in bewerkmodus met de informatie van het vorige aangemaakte item alvast ingevuld.
 * In de bewerkmodus wordt een verklaring van de scenariostatus weergegeven.
 * Er wordt gelogd en weergegeven welke gebruiker een item heeft aangemaakt en (als dit afwijkt) welke gebruiker het item voor het laatst gewijzigd heeft.
+* Het is mogelijk om werkzaamheden of een evenement op te slaan zonder begin- en einddatum, omdat deze niet altijd bekend is. Items zonder datum worden op de hoofdpagina bovenaan de lijst weergegeven en in de KCE printweergave aan het eind van de lijst voor de aankomende periode.
 
 ## Verklaring scenario status:
 ### Fase 1
@@ -108,6 +120,7 @@ Velden (standaardwaarde geldt alleen bij nieuwe items):
 
 # KCE printweergave
 Vanuit het hoofdscherm is de optie "KCE printweergave" beschikbaar. Met dit onderdeel kan een overzicht worden gegenereerd dat gebruikt wordt voor evaluatie-overleggen. Standaard wordt twee weken terug en twee weken vooruit gekeken, maar begin- en einddatums voor terugkijken en voor vooruitkijken zijn instelbaar. De uitvoer is printvriendelijk en bevat de volgende onderdelen:
+* Voor evaluatie gemarkeerde regels uit de daglogging van de afgelopen periode.
 * Lijst incidenten afgelopen periode, met de volgende kolommen
     * datum
     * tijd
